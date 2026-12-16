@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://djfu2deov7j8y"]
+
+[ext_resource type="Script" uid="uid://rdo0k78c8u1b" path="res://code/icicles.gd" id="1_b3tem"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7xrwy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rpb1b"]
+
+[node name="Node2D" type="Node2D" unique_id=967259174]
+script = ExtResource("1_b3tem")
+
+[node name="Topsical" type="StaticBody2D" parent="." unique_id=1371122354]
+position = Vector2(0, -310)
+
+[node name="Sprite2D" type="Sprite2D" parent="Topsical" unique_id=942033365]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Topsical" unique_id=1385717247]
+shape = SubResource("RectangleShape2D_7xrwy")
+
+[node name="Botomsical" type="StaticBody2D" parent="." unique_id=389788366]
+position = Vector2(0, 310)
+
+[node name="Sprite2D" type="Sprite2D" parent="Botomsical" unique_id=1033758244]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Botomsical" unique_id=1645032190]
+shape = SubResource("RectangleShape2D_7xrwy")
+
+[node name="ScoreZone" type="Area2D" parent="." unique_id=1204578264]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ScoreZone" unique_id=88996384]
+shape = SubResource("RectangleShape2D_rpb1b")
+
+[connection signal="body_entered" from="ScoreZone" to="." method="_on_score_zone_body_entered"]
