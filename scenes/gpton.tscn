@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bf5wj4wkqjj7l"]
+
+[ext_resource type="Script" uid="uid://d2diy4rok7d8d" path="res://code/gpton.gd" id="1_xj7x8"]
+[ext_resource type="Texture2D" uid="uid://cw8bjs5pcu17e" path="res://assets/pixil-frame-0(39).png" id="2_tgbe2"]
+[ext_resource type="Texture2D" uid="uid://dyj57pk8iesea" path="res://assets/pixil-frame-0(40).png" id="3_44yxc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t38ef"]
+size = Vector2(30, 35)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ou7ny"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"nothere",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_44yxc")
+}],
+"loop": 1,
+"name": &"there",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=1710771436]
+
+[node name="gpton" type="Node2D" parent="." unique_id=155643539]
+scale = Vector2(2, 2)
+script = ExtResource("1_xj7x8")
+
+[node name="gpton" type="Area2D" parent="gpton" unique_id=2104680391]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gpton/gpton" unique_id=603982269]
+position = Vector2(-1, -5.5)
+shape = SubResource("RectangleShape2D_t38ef")
+
+[node name="Sprite2D" type="Sprite2D" parent="gpton" unique_id=1781422031]
+position = Vector2(0, -11)
+texture = ExtResource("2_tgbe2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="gpton" unique_id=1702214252]
+position = Vector2(1, 4)
+sprite_frames = SubResource("SpriteFrames_ou7ny")
+animation = &"nothere"
+autoplay = "nothere"
+
+[connection signal="body_entered" from="gpton/gpton" to="gpton" method="_on_gpton_body_entered"]

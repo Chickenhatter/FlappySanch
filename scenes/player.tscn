@@ -1,23 +1,24 @@
 [gd_scene format=3 uid="uid://c03mh2j3gwd8m"]
 
 [ext_resource type="Script" uid="uid://wdlg7sj6rb6r" path="res://code/character.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://dbdk8swjcrjgb" path="res://assets/sleigh.png" id="2_g2els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
+size = Vector2(71, 68)
 
-[node name="player" type="Node2D" unique_id=253330836]
-
-[node name="Node2D" type="Node2D" parent="." unique_id=442107689]
-
-[node name="CharacterBody2D" type="CharacterBody2D" parent="Node2D" unique_id=465642908]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1786339444]
 motion_mode = 1
 script = ExtResource("1_3vyb7")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/CharacterBody2D" unique_id=1016231805]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1078116841]
 shape = SubResource("RectangleShape2D_g2els")
 
-[node name="Camera2D2" type="Camera2D" parent="Node2D/CharacterBody2D" unique_id=403979079]
+[node name="Camera2D2" type="Camera2D" parent="." unique_id=1241176452]
 offset = Vector2(300, 0)
 limit_top = 0
 limit_bottom = 640
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D/CharacterBody2D" unique_id=109985700]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=765901329]
+position = Vector2(1.5000019, 1.0000019)
+scale = Vector2(1.4531251, 1.46875)
+texture = ExtResource("2_g2els")

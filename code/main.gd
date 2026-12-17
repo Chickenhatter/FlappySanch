@@ -1,6 +1,9 @@
 extends Node
 
 const icicles_scene = preload("res://scenes/icicles.tscn")
+const presenthas = preload("res://scenes/wpton.tscn")
+const presentnone = preload("res://scenes/gpton.tscn")
+
 
 const SPACING = 450.0
 const SPAWN_AHEAD = 1500.0
@@ -31,7 +34,13 @@ func _process(delta: float) -> void:
 		message_label.hide()
 
 	while next_icicle_x < player.position.x + SPAWN_AHEAD:
-		spawn_icicles(next_icicle_x)
+		var v = randi_range(1,6)
+		if v == 1:
+			spawn_hwop(next_icicle_x)
+		elif v == 2:
+			spawn_hwp(next_icicle_x)
+		else:
+			spawn_icicles(next_icicle_x)
 		next_icicle_x += SPACING
 
 	if icicle_list.size() > 0 and icicle_list[0].position.x < player.position.x - 1000.0:
@@ -40,6 +49,20 @@ func _process(delta: float) -> void:
 	#press space to try again once we've crashed (NEW)
 	if can_restart and Input.is_action_just_pressed("jump"):
 		get_tree().reload_current_scene()
+
+func spawn_hwp(x: float) -> void:
+	var phs = presenthas.instantiate()
+	phs.position = Vector2(x, randf_range(GAP_Y_MIN, GAP_Y_MAX))
+	# connect each pair's "scored" signal to our function below, just like we did with the coins!
+	add_child(phs)
+	icicle_list.append(phs)
+
+func spawn_hwop(x: float) -> void:
+	var adsdf = presentnone.instantiate()
+	adsdf.position = Vector2(x, randf_range(GAP_Y_MIN, GAP_Y_MAX))
+	# connect each pair's "scored" signal to our function below, just like we did with the coins!
+	add_child(adsdf)
+	icicle_list.append(adsdf)
 
 func spawn_icicles(x: float) -> void:
 	var icicles = icicles_scene.instantiate()

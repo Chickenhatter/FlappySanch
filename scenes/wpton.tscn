@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cwi1g0jdnwrfs"]
+
+[ext_resource type="Texture2D" uid="uid://cw8bjs5pcu17e" path="res://assets/pixil-frame-0(39).png" id="1_cn6uu"]
+[ext_resource type="Script" uid="uid://guennvexcvab" path="res://code/wpton.gd" id="1_mgg3m"]
+[ext_resource type="Texture2D" uid="uid://dyj57pk8iesea" path="res://assets/pixil-frame-0(40).png" id="2_mgg3m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7xrwy"]
+size = Vector2(30, 35)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_31dfm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}],
+"loop": 1,
+"name": &"nothere",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mgg3m")
+}],
+"loop": 1,
+"name": &"there",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D" unique_id=2137285388]
+
+[node name="wpton" type="Node2D" parent="." unique_id=1018228959]
+scale = Vector2(2, 2)
+script = ExtResource("1_mgg3m")
+
+[node name="wpton" type="Area2D" parent="wpton" unique_id=69668656]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wpton/wpton" unique_id=9796287]
+position = Vector2(-1, -5.5)
+shape = SubResource("RectangleShape2D_7xrwy")
+
+[node name="Sprite2D" type="Sprite2D" parent="wpton" unique_id=827388334]
+position = Vector2(0, -11)
+texture = ExtResource("1_cn6uu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="wpton" unique_id=204226633]
+position = Vector2(1, 4)
+sprite_frames = SubResource("SpriteFrames_31dfm")
+animation = &"there"
+autoplay = "there"
+
+[connection signal="body_entered" from="wpton/wpton" to="wpton" method="_on_wpton_body_entered"]
