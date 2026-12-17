@@ -78,7 +78,14 @@ func _on_scored() -> void: #NEW
 
 func _on_player_died() -> void: #NEW
 	game_over = true
-	message_label.text = "oh no, the reindeer are not impressed :(\npress space to try again"
+	var titlea = "string"
+	if global.stolen > global.given:
+		titlea = "a grinch"
+	elif global.stolen > global.given:
+		titlea = "santa"
+	else:
+		titlea = "probably just a normalperson"
+	message_label.text = "You stole %d and gave %d presents, you are %s" % [global.stolen, global.given, titlea]
 	message_label.show()
 	await get_tree().create_timer(0.5).timeout
 	#"await" pauses this function for half a second so you can't instantly restart
